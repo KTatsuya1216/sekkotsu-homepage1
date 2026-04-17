@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みらい接骨院 | 地域密着・根本改善の専門院</title>
+  <meta name="description" content="みらい接骨院は、肩こり・腰痛・交通事故後のリハビリに特化した接骨院です。国家資格保持のスタッフが丁寧に施術します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a6b8a;
+      --primary-light: #2a8db5;
+      --primary-pale: #e8f4f8;
+      --accent: #4caf8a;
+      --accent-light: #e8f5ee;
+      --text-dark: #1a2533;
+      --text-mid: #4a5568;
+      --text-light: #718096;
+      --bg-light: #f7fbfd;
+      --white: #ffffff;
+      --border: #e2edf2;
+      --shadow-sm: 0 2px 8px rgba(26,107,138,0.08);
+      --shadow-md: 0 8px 32px rgba(26,107,138,0.12);
+      --shadow-lg: 0 16px 48px rgba(26,107,138,0.16);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    header.scrolled { box-shadow: var(--shadow-md); }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { width: 24px; height: 24px; fill: white; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .logo-sub { font-size: 10px; color: var(--text-light); letter-spacing: 0.1em; }
+
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      border-radius: 2px;
+    }
+    nav a:hover { color: var(--primary); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    .header-cta {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      font-size: 14px !important;
+      box-shadow: 0 4px 16px rgba(26,107,138,0.3);
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .header-cta::after { display: none !important; }
+    .header-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,107,138,0.4) !important;
+      color: white !important;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, #f0f8fc 0%, #e8f4f8 40%, #f0faf5 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(26,107,138,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(76,175,138,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid rgba(76,175,138,0.3);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-pale), var(--primary-light));
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+
+    .hero-desc {
+      color: var(--text-mid);
+      font-size: 15px;
+      margin-bottom: 36px;
+      line-height: 1.9;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(26,107,138,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,107,138,0.45); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--primary); color: white; }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .stat-num span { font-size: 14px; }
+    .stat-label { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+    .stat-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+    /* Hero illustration */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 32px;
+      width: 100%;
+      max-width: 380px;
+    }
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-card-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--primary-pale), #c8e6f5);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-card-title { font-weight: 700; font-size: 16px; color: var(--text-dark); }
+    .hero-card-sub { font-size: 12px; color: var(--text-light); }
+
+    .symptom-list { display: flex; flex-direction: column; gap: 10px; }
+    .symptom-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-light);
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .symptom-item:hover { background: var(--primary-pale); }
+    .symptom-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .symptom-dot.green { background: var(--accent); }
+    .symptom-text { font-size: 14px; font-weight: 500; }
+    .symptom-tag {
+      margin-left: auto;
+      font-size: 11px;
+      background: var(--primary-pale);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+    .symptom-tag.green { background: var(--accent-light); color: var(--accent); }
+
+    .hero-card-footer {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rating-stars { color: #f59e0b; font-size: 16px; }
+    .rating-text { font-size: 13px; color: var(--text-mid); }
+    .rating-text strong { color: var(--text-dark); }
+
+    /* ====== SECTION COMMON ====== */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .section-desc {
+      color: var(--text-mid);
+      font-size: 15px;
+      max-width: 560px;
+      line-height: 1.9;
+    }
+
+    .section-header { margin-bottom: 48px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-label { justify-content: center; }
+    .section-header.center .section-desc { margin: 0 auto; }
+
+    /* ====== FEATURES ====== */
+    .features { background: var(--white); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-pale);
+    }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--primary-pale);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--primary-pale), #c8e6f5);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .feature-icon svg { width: 26px; height: 26px; }
+    .feature-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+    .feature-text { font-size: 14px; color: var(--text-mid); line-height: 1.8; }
+
+    /* ====== MENU ====== */
+    .menu { background: var(--bg-light); }
+
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .menu-tab {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .menu-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      font-weight: 700;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .menu-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+
+    .menu-card-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: var(--primary-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-card-icon svg { width: 26px; height: 26px; }
+
+    .menu-card-body { flex: 1; }
+    .menu-card-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+    .menu-card-desc { font-size: 13px; color: var(--text-mid); margin-bottom: 12px; line-height: 1.7; }
+    .menu-card-bottom {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .menu-price {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .menu-price-unit { font-size: 13px; color: var(--text-light); }
+    .menu-time {
+      margin-left: auto;
+      font-size: 12px;
+      background: var(--bg-light);
+      color: var(--text-mid);
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .menu-note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+
+    /* ====== STAFF ====== */
+    .staff { background: var(--white); }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .staff-card {
+      background: var(--bg-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .staff-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+    .staff-photo {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-pale), #c8e6f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .staff-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(26,107,138,0.3);
+    }
+    .staff-avatar svg { width: 52px; height: 52px; fill: rgba(255,255,255,0.9); }
+
+    .staff-info { padding: 24px; }
+    .staff-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .staff-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .staff-name span { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 6px; }
+    .staff-bio { font-size: 13px; color: var(--text-mid); line-height: 1.8; margin-bottom: 16px; }
+    .staff-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .staff-tag {
+      font-size: 11px;
+      background: var(--primary-pale);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    /* ====== VOICE ====== */
+    .voice { background: var(--primary-pale); }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .voice-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .voice-quote {
+      font-size: 48px;
+      color: var(--primary-pale);
+      line-height: 1;
+      margin-bottom: 12px;
+      font-family: serif;
+    }
+    .voice-text { font-size: 14px; color: var(--text-mid); line-height: 1.9; margin-bottom: 20px; }
+    .voice-stars { color: #f59e0b; font-size: 14px; margin-bottom: 12px; }
+    .voice-profile { display: flex; align-items: center; gap: 12px; }
+    .voice-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-pale), #c8e6f5);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .voice-name { font-weight: 700; font-size: 14px; }
+    .voice-meta { font-size: 12px; color: var(--text-light); }
+    .voice-badge {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 50px;
+    }
+
+    /* ====== ACCESS ====== */
+    .access { background: var(--white); }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .access-info { display: flex; flex-direction: column; gap: 24px; }
+
+    .info-block {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--primary-pale);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .info-icon svg { width: 22px; height: 22px; }
+    .info-label { font-size: 12px; color: var(--text-light); font-weight: 500; margin-bottom: 4px; }
+    .info-value { font-size: 15px; font-weight: 500; color: var(--text-dark); line-height: 1.6; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .hours-table tr td {
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .hours-table .day { color: var(--text-mid); width: 80px; }
+    .hours-table .time { font-weight: 500; }
+    .hours-table .closed { color: #f87171; font-weight: 500; }
+    .hours-holiday { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+    .map-area {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .map-placeholder {
+      height: 360px;
+      background: linear-gradient(135deg, #e8f4f8 0%, #d4ecf7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(26,107,138,0.04) 0, rgba(26,107,138,0.04) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(26,107,138,0.04) 0, rgba(26,107,138,0.04) 1px, transparent 1px, transparent 40px);
+    }
+    .map-pin {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(26,107,138,0.4);
+      position: relative;
+      z-index: 1;
+    }
+    .map-pin::after {
+      content: '';
+      position: absolute;
+      bottom: -16px; left: 50%;
+      transform: translateX(-50%);
+      width: 20px; height: 20px;
+      background: rgba(26,107,138,0.2);
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+    .map-pin svg {
+      width: 28px; height: 28px;
+      fill: white;
+      transform: rotate(45deg);
+    }
+    .map-caption {
+      background: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 1;
+    }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+    .map-link:hover { background: var(--primary); color: white; }
+
+    /* ====== CTA SECTION ====== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1a8b6a 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 24px;
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; }
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+    .cta-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .cta-desc { font-size: 15px; opacity: 0.85; margin-bottom: 36px; line-height: 1.9; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: var(--primary);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,0.6);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+    .cta-tel {
+      margin-top: 28px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+    .cta-tel a { color: white; text-decoration: none; font-weight: 700; font-size: 20px; }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 24px 24px;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-logo .logo-name { color: white; font-size: 20px; }
+    .footer-logo .logo-sub { color: rgba(255,255,255,0.4); }
+    .footer-tagline { font-size: 13px; margin-top: 12px; line-height: 1.8; }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+
+    .footer-contact-info { display: flex; flex-direction: column; gap: 8px; }
+    .footer-contact-item { font-size: 13px; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ====== FLOAT CTA ====== */
+    .float-cta {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: float-in 0.6s ease both;
+    }
+    .float-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+    .float-btn.tel {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      animation-delay: 0.1s;
+    }
+    .float-btn.web {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+    .float-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== ANIMATIONS ====== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: 1fr 1fr; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 100px 16px 60px; }
+      section { padding: 60px 16px; }
+      .staff-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 16px; }
+      .stat-num { font-size: 22px; }
+      .float-cta { bottom: 16px; right: 16px; }
+      .float-btn { padding: 12px 16px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C9.8 2 8 3.8 8 6c0 1.6.9 3 2.2 3.7L9 12H7c-.6 0-1 .4-1 1v2c0 .6.4 1 1 1h1v4c0 .6.4 1 1 1h6c.6 0 1-.4 1-1v-4h1c.6 0 1-.4 1-1v-2c0-.6-.4-1-1-1h-2l-1.2-2.3C14.1 9 15 7.6 15 6c0-2.2-1.8-4-3-4z"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">みらい接骨院</span>
+        <span class="logo-sub">Mirai Sekkotsu-in</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#features">当院の特徴</a>
+      <a href="#menu">施術メニュー</a>
+      <a href="#staff">スタッフ</a>
+      <a href="#voice">口コミ</a>
+      <a href="#access">アクセス</a>
+      <a href="#reserve" class="header-cta">Web予約</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        地域No.1の接骨院を目指して
+      </div>
+      <h1>
+        痛みを根本から<br>
+        <em>改善</em>する<br>
+        本当の施術を。
+      </h1>
+      <p class="hero-desc">
+        みらい接骨院は、肩こり・腰痛・スポーツ障害など<br>
+        様々な痛みに対して、国家資格を持つ専門家が<br>
+        一人ひとりの状態に合わせた施術を行います。
+      </p>
+      <div class="hero-btns">
+        <a href="#reserve" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Web予約（無料）
+        </a>
+        <a href="#menu" class="btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          施術メニューを見る
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">4.9<span>★</span></div>
+          <div class="stat-label">Google評価</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">1,200<span>+</span></div>
+          <div class="stat-label">月間来院数</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">15<span>年</span></div>
+          <div class="stat-label">地域密着の実績</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-card-title">対応できる症状</div>
+            <div class="hero-card-sub">お気軽にご相談ください</div>
+          </div>
+        </div>
+        <div class="symptom-list">
+          <div class="symptom-item">
+            <div class="symptom-dot"></div>
+            <span class="symptom-text">慢性的な肩こり・首の痛み</span>
+            <span class="symptom-tag">人気No.1</span>
+          </div>
+          <div class="symptom-item">
+            <div class="symptom-dot"></div>
+            <span class="symptom-text">腰痛・ぎっくり腰</span>
+            <span class="symptom-tag">得意施術</span>
+          </div>
+          <div class="symptom-item">
+            <div class="symptom-dot green"></div>
+            <span class="symptom-text">スポーツ障害・捻挫</span>
+            <span class="symptom-tag green">即日対応</span>
+          </div>
+          <div class="symptom-item">
+            <div class="symptom-dot"></div>
+            <span class="symptom-text">交通事故後のリハビリ</span>
+            <span class="symptom-tag">保険対応</span>
+          </div>
+          <div class="symptom-item">
+            <div class="symptom-dot green"></div>
+            <span class="symptom-text">産後の骨盤矯正</span>
+            <span class="symptom-tag green">女性に人気</span>
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-text"><strong>4.9</strong> / 5.0（口コミ 312件）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Our Features</div>
+      <h2 class="section-title">みらい接骨院が<br>選ばれる3つの理由</h2>
+      <p class="section-desc">ただ症状を和らげるだけでなく、再発しない身体づくりまでサポートします。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">国家資格保有の専門スタッフ</h3>
+        <p class="feature-text">全スタッフが柔道整復師の国家資格を保有。長年の臨床経験と最新の技術で、患者様一人ひとりに最適な施術を提供します。</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">根本改善を目指すアプローチ</h3>
+        <p class="feature-text">表面的な痛みを取るだけでなく、痛みの根本原因を探って改善します。姿勢・生活習慣の指導も行い、再発しない身体へ導きます。</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">待ち時間ゼロの予約制</h3>
+        <p class="feature-text">Web・LINE・電話からいつでも予約可能。お仕事帰りや休日もスムーズに来院いただけるよう、夜19時まで診療しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="menu" id="menu">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Menu &amp; Price</div>
+      <h2 class="section-title">施術メニュー・料金</h2>
+      <p class="section-desc">初回は症状の確認・カウンセリングを丁寧に行い、最適なプランをご提案します。</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div class="menu-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">整骨（保険診療）</div>
+          <div class="menu-card-desc">急性期の打撲・捻挫・挫傷などに対応。健康保険を使用した施術で、自己負担を最小限に。</div>
+          <div class="menu-card-bottom">
+            <div class="menu-price">¥500<span class="menu-price-unit">〜（保険適用後）</span></div>
+            <div class="menu-time">⏱ 30〜40分</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <div class="menu-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+          </svg>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">骨盤矯正</div>
+          <div class="menu-card-desc">産後・長時間のデスクワークによるゆがみを整えます。腰痛・O脚・ぽっこりお腹にも効果的。</div>
+          <div class="menu-card-bottom">
+            <div class="menu-price">¥3,300<span class="menu-price-unit">（税込）</span></div>
+            <div class="menu-time">⏱ 40分</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <div class="menu-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4caf8a" stroke-width="2">
+            <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">肩こり・腰痛専門コース</div>
+          <div class="menu-card-desc">慢性的な肩こりや腰痛に特化した施術。筋膜リリース＋手技療法で深部からほぐします。</div>
+          <div class="menu-card-bottom">
+            <div class="menu-price">¥4,400<span class="menu-price-unit">（税込）</span></div>
+            <div class="menu-time">⏱ 50分</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <div class="menu-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">スポーツ障害・ケアコース</div>
+          <div class="menu-card-desc">競技復帰を目指すアスリート向けのリハビリと予防ケア。テーピングも含みます。</div>
+          <div class="menu-card-bottom">
+            <div class="menu-price">¥5,500<span class="menu-price-unit">（税込）</span></div>
+            <div class="menu-time">⏱ 60分</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <div class="menu-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4caf8a" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+          </svg>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">交通事故後のリハビリ</div>
+          <div class="menu-card-desc">むちうち・外傷後の後遺症に対応。自賠責保険での施術が可能。手続きのサポートも。</div>
+          <div class="menu-card-bottom">
+            <div class="menu-price">¥0<span class="menu-price-unit">（自賠責保険対応）</span></div>
+            <div class="menu-time">⏱ 相談</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <div class="menu-card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">初回カウンセリング</div>
+          <div class="menu-card-desc">はじめての方限定。お身体の状態を丁寧に確認し、最適な施術プランをご提案します。</div>
+          <div class="menu-card-bottom">
+            <div class="menu-price">¥0<span class="menu-price-unit">（初回無料）</span></div>
+            <div class="menu-time">⏱ 20分</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-note">
+      💡 <strong>健康保険について：</strong>急性期の外傷（打撲・捻挫・骨折など）は健康保険が適用されます。慢性症状・疲労回復目的の施術は保険外となります。詳しくはお気軽にご相談ください。
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAFF ===== -->
+<section class="staff" id="staff">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="section-label">Our Staff</div>
+      <h2 class="section-title">スタッフ紹介</h2>
+      <p class="section-desc">全員が国家資格「柔道整復師」を保有した専門家です。<br>患者様に寄り添い、明るく丁寧な施術を心がけています。</p>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card fade-up">
+        <div class="staff-photo">
+          <div class="staff-avatar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="staff-info">
+          <div class="staff-role">院長</div>
+          <div class="staff-name">田中 誠一<span>Seiichi Tanaka</span></div>
+          <div class="staff-bio">柔道整復師歴20年。肩・腰の慢性疾患と骨盤矯正を得意とする。「なぜ痛みが起きるか」を丁寧に説明し、患者様が納得できる施術を提供します。</div>
+          <div class="staff-tags">
+            <span class="staff-tag">柔道整復師</span>
+            <span class="staff-tag">骨盤矯正</span>
+            <span class="staff-tag">腰痛専門</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="staff-card fade-up">
+        <div class="staff-photo">
+          <div class="staff-avatar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="staff-info">
+          <div class="staff-role">副院長</div>
+          <div class="staff-name">鈴木 美咲<span>Misaki Suzuki</span></div>
+          <div class="staff-bio">産後ケア・女性特有の身体の悩みに特化したスペシャリスト。女性患者様が安心してお話しいただける環境づくりを大切にしています。</div>
+          <div class="staff-tags">
+            <span class="staff-tag">柔道整復師</span>
+            <span class="staff-tag">産後ケア</span>
+            <span class="staff-tag">女性専門</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="staff-card fade-up">
+        <div class="staff-photo">
+          <div class="staff-avatar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="staff-info">
+          <div class="staff-role">施術スタッフ</div>
+          <div class="staff-name">佐藤 健太<span>Kenta Sato</span></div>
+          <div class="staff-bio">元プロアスリートのトレーナー経験を持つ。スポーツ障害・パフォーマンス向上に強み。「競技に戻りたい」という方を全力でサポートします。</div>
+          <div class="staff-tags">
+            <span class="staff-tag">柔道整復師</span>
+            <span class="staff-tag">スポーツ外傷</span>
+            <span class="staff-tag">テーピング</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOICE ===== -->
+<section class="voice" id="voice">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title">患者様の口コミ</h2>
+      <p class="section-desc">実際に来院された患者様の声をご紹介します。</p>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card fade-up">
+        <div class="voice-badge">腰痛</div>
+        <div class="voice-quote">"</div>
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-text">10年以上悩んでいた腰痛が、通い始めてわずか3回で劇的に楽になりました。先生が原因を丁寧に説明してくれて、日常生活でのアドバイスも役立っています。</div>
+        <div class="voice-profile">
+          <div class="voice-avatar">🙋</div>
+          <div>
+            <div class="voice-name">K.M様</div>
+            <div class="voice-meta">40代・会社員 / 通院3ヶ月</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card fade-up">
+        <div class="voice-badge">産後ケア</div>
+        <div class="voice-quote">"</div>
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-text">出産後の骨盤のゆがみと腰痛に悩んでいましたが、鈴木先生に相談してとても安心できました。女性の先生なので話しやすく、子連れでも対応してもらえます。</div>
+        <div class="voice-profile">
+          <div class="voice-avatar">👩</div>
+          <div>
+            <div class="voice-name">T.Y様</div>
+            <div class="voice-meta">30代・主婦 / 通院2ヶ月</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card fade-up">
+        <div class="voice-badge">スポーツ</div>
+        <div class="voice-quote">"</div>
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-text">サッカーで足首を捻挫してしまい、試合まで時間がない中で相談しました。テーピングと施術のおかげで無事に試合に出ることができました。本当に感謝しています！</div>
+        <div class="voice-profile">
+          <div class="voice-avatar">⚽</div>
+          <div>
+            <div class="voice-name">H.N様</div>
+            <div class="voice-meta">10代・学生 / 捻挫回復</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section class="access" id="access">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Access</div>
+      <h2 class="section-title">アクセス・診療時間</h2>
+    </div>
+    <div class="access-grid">
+      <div class="access-info">
+        <div class="info-block">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">住所</div>
+            <div class="info-value">〒000-0000<br>東京都○○区○○町 1-2-3<br>○○ビル 1F</div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+              <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">電話番号</div>
+            <div class="info-value">03-0000-0000</div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">診療時間</div>
+            <table class="hours-table">
+              <tr><td class="day">月〜金</td><td class="time">9:00 〜 19:00</td></tr>
+              <tr><td class="day">土曜日</td><td class="time">9:00 〜 17:00</td></tr>
+              <tr><td class="day">日曜日</td><td class="time">9:00 〜 13:00</td></tr>
+              <tr><td class="day">木・祝日</td><td class="closed">定休日</td></tr>
+            </table>
+            <div class="hours-holiday">※年末年始・GWは別途お知らせします</div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b8a" stroke-width="2">
+              <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6-10l6-3m0 13l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-label">アクセス</div>
+            <div class="info-value">○○線「○○駅」東口より徒歩3分<br>駐車場：4台完備</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-area">
+        <div class="map-placeholder">
+          <div class="map-pin">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div class="map-caption">📍 みらい接骨院</div>
+          <a href="#" class="map-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6-10l6-3m0 13l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4"/></svg>
+            Googleマップで開く
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="reserve">
+  <div class="cta-inner">
+    <div class="cta-badge">
+      🎉 初回カウンセリング無料
+    </div>
+    <h2 class="cta-title">
+      まずはお気軽に<br>ご予約・ご相談ください
+    </h2>
+    <p class="cta-desc">
+      つらい痛みを一人で抱え込まないでください。<br>
+      みらい接骨院のスタッフが、あなたの身体の悩みに<br>
+      真摯に向き合います。
+    </p>
+    <div class="cta-btns">
+      <a href="#" class="btn-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Web予約（24時間受付）
+      </a>
+      <a href="#" class="btn-ghost">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        LINEで相談する
+      </a>
+    </div>
+    <div class="cta-tel">
+      お電話でのご予約：<a href="tel:0300000000">03-0000-0000</a>（9:00〜19:00）
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-text">
+            <span class="logo-name">みらい接骨院</span>
+            <span class="logo-sub">Mirai Sekkotsu-in</span>
+          </div>
+        </div>
+        <p class="footer-tagline">地域の皆様の健康を、丁寧に、確実に。<br>痛みのない毎日をサポートします。</p>
+      </div>
+      <div>
+        <div class="footer-col-title">メニュー</div>
+        <div class="footer-links">
+          <a href="#features">当院の特徴</a>
+          <a href="#menu">施術メニュー・料金</a>
+          <a href="#staff">スタッフ紹介</a>
+          <a href="#voice">患者様の声</a>
+          <a href="#access">アクセス・診療時間</a>
+          <a href="#reserve">Web予約</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">診療情報</div>
+        <div class="footer-contact-info">
+          <div class="footer-contact-item">📍 東京都○○区○○町 1-2-3</div>
+          <div class="footer-contact-item">📞 03-0000-0000</div>
+          <div class="footer-contact-item">🕐 月〜金 9:00〜19:00</div>
+          <div class="footer-contact-item">🕐 土 9:00〜17:00</div>
+          <div class="footer-contact-item">🕐 日 9:00〜13:00</div>
+          <div class="footer-contact-item">🚫 木曜・祝日 定休</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 みらい接骨院. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:12px;">プライバシーポリシー</a>
+        <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:12px;">特定商取引法</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOAT CTA ===== -->
+<div class="float-cta" id="floatCta" style="opacity:0;transition:opacity 0.4s;">
+  <a href="tel:0300000000" class="float-btn tel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+    電話で予約
+  </a>
+  <a href="#reserve" class="float-btn web">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Web予約（24時間）
+  </a>
+</div>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+  const floatCta = document.getElementById('floatCta');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      header.classList.add('scrolled');
+      floatCta.style.opacity = '1';
+    } else {
+      header.classList.remove('scrolled');
+      floatCta.style.opacity = '0';
+    }
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
